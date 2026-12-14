@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Yaşam Hastanesi | Sağlığınız İçin Tek Merkezde Tam Donanımlı Çözüm</title>
+    <style>
+        /* ==========================================================================
+           TEMEL DEĞİŞKENLER VE RESET (100% ÇEVRİMDIŞI SİSTEM FONTLARI & RENKLER)
+           ========================================================================== */
+        :root {
+            --navy: #0F2C4C;
+            --navy-dark: #091D33;
+            --navy-light: #1A426E;
+            --teal: #007A87;
+            --teal-light: #0099A8;
+            --teal-soft: #E6F4F5;
+            --gold: #C59B44;
+            --gold-light: #D9B362;
+            --gold-soft: #FBF7EE;
+            --ice: #F4F8FA;
+            --white: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #475569;
+            --text-light: #64748B;
+            --border-color: #E2E8F0;
+            --success: #059669;
+            --danger: #DC2626;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 2px 8px rgba(15, 44, 76, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 44, 76, 0.10);
+            --shadow-lg: 0 16px 40px rgba(9, 29, 51, 0.18);
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--ice);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================================================
+           1. ÜST İLETİŞİM VE ACİL DURUM BARI
+           ========================================================================== */
+        .top-bar {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 0;
+        }
+
+        .top-bar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .accreditation-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold-light);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .top-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #CBD5E1;
+            transition: var(--transition);
+        }
+
+        .top-contact-link:hover {
+            color: var(--white);
+        }
+
+        .top-contact-link strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10B981;
+            display: inline-block;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        }
+
+        /* ==========================================================================
+           SABİT NAVİGASYON MENÜSÜ (STICKY HEADER)
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand-text-main {
+            display: block;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+
+        .brand-text-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--teal);
+            letter-spacing: 2.5px;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--teal);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-light {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: var(--ice);
+            border: 1px solid var(--border-color);
+            color: var(--navy);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: var(--white);
+            border-top: 1px solid var(--border-color);
+            padding: 14px 20px 20px;
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .mobile-menu a:hover {
+            background: var(--ice);
+            color: var(--teal);
+        }
+
+        /* ==========================================================================
+           2. HERO (KAPAK) BÖLÜMÜ VE HIZLI RANDEVU KARTI
+           ========================================================================== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--teal) 100%);
+            color: var(--white);
+            padding: 64px 0 80px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            display: block;
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: #E2E8F0;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Hero Sağ Hızlı Randevu Kartı */
+        .hero-quick-card {
+            background: var(--white);
+            color: var(--text-main);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quick-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quick-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--teal-soft);
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .quick-card-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .quick-card-header p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #CBD5E1;
+            background-color: var(--ice);
+            font-size: 14px;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--teal);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(0, 122, 135, 0.15);
+        }
+
+        /* 4'lü Kapasite Kartları */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 48px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .metric-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .metric-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: rgba(0, 122, 135, 0.45);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metric-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .metric-card p {
+            font-size: 12px;
+            color: #CBD5E1;
+            margin-top: 4px;
+        }
+
+        /* ==========================================================================
+           ORTAK BÖLÜM BAŞLIKLARI
+           ========================================================================== */
+        .section {
+            padding: 76px 0;
+        }
+
+        .section-white {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 48px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--teal);
+            background-color: var(--teal-soft);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .section-tag-gold {
+            color: #9A7426;
+            background-color: var(--gold-soft);
+            border: 1px solid rgba(197, 155, 68, 0.35);
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           3. NEDEN ÖZEL YAŞAM HASTANESİ (4 KURUMSAL ÜSTÜNLÜK)
+           ========================================================================== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--teal);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pillar-icon.red { background: #FEF2F2; color: #DC2626; }
+        .pillar-icon.teal { background: var(--teal-soft); color: var(--teal); }
+        .pillar-icon.gold { background: var(--gold-soft); color: var(--gold); }
+        .pillar-icon.navy { background: #EEF2FF; color: var(--navy); }
+
+        .pillar-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .pillar-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* Misyon Bandı */
+        .mission-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .mission-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 22px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .mission-top h3 {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .mission-item {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .mission-item h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .mission-item p {
+            font-size: 13px;
+            color: #E2E8F0;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           4. POLİKLİNİKLER VE UZMANLIK ALANLARI (FİLTRE + ARAMA + 19 KART)
+           ========================================================================== */
+        .filter-bar {
+            background: var(--ice);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .search-wrap {
+            position: relative;
+            width: 320px;
+            max-width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 38px 10px 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #CBD5E1;
+            background: var(--white);
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(0, 122, 135, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+        }
+
+        .results-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            padding: 0 4px;
+        }
+
+        .clinics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .clinic-card {
+            background: var(--ice);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .clinic-card:hover {
+            background: var(--white);
+            border-color: var(--teal);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .clinic-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .cat-badge {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        .cat-dahili { background: var(--teal-soft); color: var(--teal); }
+        .cat-cerrahi { background: #E0E7FF; color: var(--navy); }
+        .cat-ozel { background: var(--gold-soft); color: #9A7426; border: 1px solid rgba(197, 155, 68, 0.35); }
+
+        .clinic-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clinic-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .clinic-scope {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .clinic-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 14px;
+        }
+
+        .tech-box {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+
+        .tech-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--teal);
+            margin-bottom: 3px;
+        }
+
+        .tech-text {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.45;
+        }
+
+        .btn-clinic {
+            width: 100%;
+            background: var(--white);
+            color: var(--navy);
+            border: 1px solid #CBD5E1;
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+
+        .btn-clinic:hover {
+            background: var(--teal);
+            color: var(--white);
+            border-color: var(--teal);
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--ice);
+            border: 1px dashed #CBD5E1;
+            border-radius: var(--radius-lg);
+        }
+
+        /* ==========================================================================
+           5. CHECK-UP PAKETLERİMİZ (3'LÜ KARŞILAŞTIRMA)
+           ========================================================================== */
+        .checkup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+            align-items: stretch;
+        }
+
+        .checkup-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .checkup-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .checkup-card.featured {
+            background: var(--navy);
+            color: var(--white);
+            border: 2px solid var(--gold);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+        }
+
+        .popular-ribbon {
+            position: absolute;
+            top: -13px;
+            right: 24px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .checkup-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        .checkup-card:not(.featured) .checkup-tag {
+            background: var(--teal-soft);
+            color: var(--teal);
+        }
+
+        .checkup-card.featured .checkup-tag {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--gold-light);
+        }
+
+        .checkup-card h3 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .checkup-card:not(.featured) h3 { color: var(--navy); }
+
+        .checkup-sub {
+            font-size: 13.5px;
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .checkup-card:not(.featured) .checkup-sub { color: var(--text-muted); }
+        .checkup-card.featured .checkup-sub {
+            color: #CBD5E1;
+            border-bottom-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .checkup-list {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .checkup-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 13px;
+            line-height: 1.5;
+        }
+
+        .checkup-card:not(.featured) .checkup-list li { color: var(--text-main); }
+        .checkup-card.featured .checkup-list li { color: #F1F5F9; }
+
+        /* ==========================================================================
+           6. HASTA REHBERİ VE ZİYARET KURALLARI
+           ========================================================================== */
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .guide-column {
+            background: var(--ice);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+        }
+
+        .guide-col-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .guide-col-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .guide-col-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .guide-item {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .guide-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .guide-item h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guide-item p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           7. İLETİŞİM, ULAŞIM VE FOOTER
+           ========================================================================== */
+        .footer {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 64px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr 1.1fr;
+            gap: 36px;
+            padding-bottom: 44px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-about p {
+            font-size: 14px;
+            color: #CBD5E1;
+            margin: 16px 0 22px;
+            line-height: 1.65;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .footer-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-label {
+            display: block;
+            font-size: 11.5px;
+            color: #94A3B8;
+        }
+
+        .footer-val {
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12.5px;
+            color: #94A3B8;
+        }
+
+        /* ==========================================================================
+           ONLINE RANDEVU MODALI & ONAY FİŞİ
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(9, 29, 51, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 520px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: modalPop 0.22s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-head {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+            color: var(--white);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head h3 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .modal-head p {
+            font-size: 12px;
+            color: #E2E8F0;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: var(--white);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .receipt-box {
+            display: none;
+            text-align: center;
+        }
+
+        .receipt-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #D1FAE5;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .receipt-details {
+            background: var(--ice);
+            border: 1px dashed #94A3B8;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: left;
+            margin: 16px 0;
+            font-size: 13.5px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE (MOBİL VE TABLET UYUMLULUĞU)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .clinics-grid { grid-template-columns: repeat(2, 1fr); }
+            .checkup-grid { grid-template-columns: 1fr; }
+            .checkup-card.featured { transform: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero h1 { font-size: 29px; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .mission-grid { grid-template-columns: 1fr; }
+            .clinics-grid { grid-template-columns: 1fr; }
+            .guide-grid { grid-template-columns: 1fr; }
+            .form-row-2 { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ÜST İLETİŞİM VE AKREDİTASYON BARI -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="accreditation-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+                <span>JCI ULUSLARARASI AKREDİTASYON &bull; A+ HASTA GÜVENLİĞİ STANDARTLARI</span>
+            </div>
+            <div class="top-contacts">
+                <a href="tel:4440000" class="top-contact-link">
+                    <span class="pulse-dot"></span>
+                    <span>7/24 Çağrı Merkezi:</span>
+                    <strong>444 0 000</strong>
+                </a>
+                <a href="https://wa.me/905000000000" target="_blank" rel="noopener noreferrer" class="top-contact-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span>WhatsApp Randevu:</span>
+                    <strong>0500 000 00 00</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SABİT NAVİGASYON MENÜSÜ -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#anasayfa" class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-text-main">ÖZEL YAŞAM</span>
+                    <span class="brand-text-sub">HASTANESİ</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#kurumsal">Neden Biz?</a>
+                <a href="#poliklinikler">Polikliniklerimiz</a>
+                <a href="#checkup">Check-Up Paketleri</a>
+                <a href="#hasta-rehberi">Hasta Rehberi</a>
+                <a href="#iletisim">İletişim & Ulaşım</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-primary" onclick="openAppointmentModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/>
+                    </svg>
+                    <span>Online Randevu</span>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menüyü Aç">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#kurumsal" class="mobile-link">Neden Özel Yaşam Hastanesi?</a>
+            <a href="#poliklinikler" class="mobile-link">Polikliniklerimiz (19 Branş)</a>
+            <a href="#checkup" class="mobile-link">Check-Up Paketlerimiz</a>
+            <a href="#hasta-rehberi" class="mobile-link">Hasta Rehberi & Ziyaret Saatleri</a>
+            <a href="#iletisim" class="mobile-link">İletişim & Ulaşım Bilgileri</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO (KAPAK) BÖLÜMÜ -->
+    <section id="anasayfa" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-pill">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>7/24 KESİNTİSİZ SAĞLIK VE ACİL MÜDAHALE HİZMETİ</span>
+                    </div>
+                    <span class="hero-subtitle">ÖZEL YAŞAM HASTANESİ</span>
+                    <h1>Sağlığınız İçin Tek Merkezde Tam Donanımlı, Güvenilir ve Modern Çözüm</h1>
+                    <p class="hero-desc">
+                        Modern tıbbın sunduğu en ileri tanı ve tedavi teknolojilerini, alanında akademik kariyere sahip seçkin hekim kadromuz ve etik değerlere bağlı insan odaklı hizmet anlayışımızla birleştiriyoruz. Koruyucu hekimlikten ileri mikrocerrahi operasyonlara, 7/24 acil müdahaleden kişiye özel check-up programlarına kadar her adımda yanınızdayız.
+                    </p>
+                    <div class="hero-buttons">
+                        <button type="button" class="btn btn-gold" onclick="openAppointmentModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span>Hızlı Randevu Oluştur</span>
+                        </button>
+                        <a href="#poliklinikler" class="btn btn-outline-light">
+                            <span>Tüm Poliklinikleri İncele</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Hızlı Randevu Kartı -->
+                <div class="hero-quick-card">
+                    <div class="quick-card-header">
+                        <div class="quick-card-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Anında Randevu Talebi</h2>
+                            <p>İstediğiniz poliklinik için saniyeler içinde kayıt oluşturun</p>
+                        </div>
+                    </div>
+                    <form id="hero-quick-form">
+                        <div class="form-group">
+                            <label class="form-label" for="hero-dept">Poliklinik veya Check-Up Seçimi *</label>
+                            <select id="hero-dept" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="hero-name">Adınız Soyadınız *</label>
+                            <input type="text" id="hero-name" class="form-control" placeholder="Örn: Mehmet Kaya" required>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="hero-phone">Telefon Numaranız *</label>
+                                <input type="tel" id="hero-phone" class="form-control" placeholder="05XX XXX XX XX" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="hero-date">Randevu Tarihi *</label>
+                                <input type="date" id="hero-date" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+                            <span>Randevu Talebini Gönder</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 4 Temel Kapasite Göstergesi -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-number">35+</span>
+                        <div class="metric-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Uzmanlık Branşı</h3>
+                    <p>Akademik kariyere sahip seçkin hekim kadrosu</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-number">150</span>
+                        <div class="metric-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Yatak Kapasitesi</h3>
+                    <p>Otel konforunda VIP süit ve tek kişilik odalar</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-number">8</span>
+                        <div class="metric-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Tam Donanımlı Ameliyathane</h3>
+                    <p>Hepa filtreli ileri mikrocerrahi altyapısı</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-number">7/24</span>
+                        <div class="metric-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Kesintisiz Acil & Yoğun Bakım</h3>
+                    <p>3. Basamak Erişkin, Koroner ve Yenidoğan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. NEDEN ÖZEL YAŞAM HASTANESİ? -->
+    <section id="kurumsal" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">01 &bull; KURUMSAL ÜSTÜNLÜKLERİMİZ</span>
+                <h2>Neden Özel Yaşam Hastanesi?</h2>
+                <p>Yüksek tıp teknolojisi, akademik hekim kadrosu ve otel konforunda sunulan sağlık hizmetlerimizin temel yapı taşları:</p>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon red">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 6v12"/><path d="M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>7/24 Tam Donanımlı Acil Servis ve Travma Merkezi</h3>
+                        <p>Kırmızı, sarı ve yeşil alan triyaj sistemine göre ayrıştırılmış modern acil servisimiz; tam donanımlı resüsitasyon (canlandırma) odaları, acil müdahale ve müşahede üniteleriyle her an göreve hazırdır. Tam teşekküllü yoğun bakım ambulanslarımız ve uzman acil tıp hekimlerimizle kritik vakalara saniyeler içinde müdahale edilmektedir.</p>
+                    </div>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon teal">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>İleri Teknoloji Radyoloji ve Akredite Laboratuvar</h3>
+                        <p>Kapalı alan korkusu (klostrofobi) olan hastalar için geniş tünel ve sessiz çekim özelliğine sahip <strong>3 Tesla MR</strong>, düşük radyasyonlu <strong>128 Kesitli Bilgisayarlı Tomografi</strong>, 4 Boyutlu Renkli Doppler Ultrasonografi ve Dijital Mamografi cihazları kullanılmaktadır. Akredite biyokimya ve mikrobiyoloji laboratuvarımız acil testleri 30 dakika içinde sonuçlandırır.</p>
+                    </div>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon gold">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Otel Konforunda Yataklı Servisler ve Yoğun Bakım Üniteleri</h3>
+                        <p>3. Basamak Erişkin Yoğun Bakım, Koroner Yoğun Bakım ve Yeni Doğan Yoğun Bakım ünitelerimiz ileri yaşam destek sistemleriyle donatılmıştır. Yataklı servislerimizde refakatçi konforu düşünülerek tasarlanmış VIP süit odalar, tek kişilik özel hasta odaları, merkezi hemşire çağrı sistemleri ve kişiye özel diyetisyen menüleri sunulmaktadır.</p>
+                    </div>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon navy">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Geniş Anlaşmalı Kurum ve Özel Sağlık Sigortası Ağı</h3>
+                        <p>Sosyal Güvenlik Kurumu (<strong>SGK</strong>) ile anlaşmalı branşlarımızın yanı sıra; Türkiye'de faaliyet gösteren tüm Özel Sağlık Sigortaları (<strong>ÖSS</strong>), Tamamlayıcı Sağlık Sigortaları (<strong>TSS</strong>), banka emekli sandıkları ve kurumsal şirket anlaşmaları ile hızlı provizyon ve şeffaf fiyatlandırma politikası uygulanmaktadır.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kurumsal Misyon ve Hasta Güvenliği Yaklaşımı -->
+            <div class="mission-box">
+                <div class="mission-top">
+                    <div>
+                        <span style="font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase;">KALİTE VE GÜVEN STANDARTLARIMIZ</span>
+                        <h3>Kurumsal Misyonumuz ve Hasta Güvenliği Yaklaşımımız</h3>
+                    </div>
+                    <span style="background: rgba(255,255,255,0.12); padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--gold-light);">
+                        Uluslararası Hasta Güvenliği Hedefleri
+                    </span>
+                </div>
+                <div class="mission-grid">
+                    <div class="mission-item">
+                        <h4>Multidisipliner Konsey Yaklaşımı</h4>
+                        <p>Karmaşık vakalarda farklı branş hekimlerimiz bir araya gelerek hasta için en doğru ve güvenli tedavi protokolünü ortak kararla belirler.</p>
+                    </div>
+                    <div class="mission-item">
+                        <h4>Dijital Hastane Altyapısı</h4>
+                        <p>Tüm laboratuvar ve radyoloji sonuçlarınız anında hekim ekranlarına ve mobil hasta portalına aktarılır; gereksiz tetkik tekrarının önüne geçilir.</p>
+                    </div>
+                    <div class="mission-item">
+                        <h4>Sıfır Enfeksiyon Politikası</h4>
+                        <p>Hepa filtreli pozitif basınçlı ameliyathaneler ve uluslararası sterilizasyon protokolleri ile hastane enfeksiyonu riski minimuma indirilir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. POLİKLİNİKLERİMİZ VE UZMANLIK ALANLARIMIZ -->
+    <section id="poliklinikler" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02 &bull; TANI VE TEDAVİ BİRİMLERİMİZ</span>
+                <h2>Polikliniklerimiz ve Uzmanlık Alanlarımız</h2>
+                <p>Hastanemiz bünyesindeki tüm poliklinikler modern tanı üniteleriyle entegre çalışmaktadır. Kategori seçebilir veya hastalık/işlem adı yazarak canlı arama yapabilirsiniz.</p>
+            </div>
+
+            <!-- Filtre ve Canlı Arama Barı -->
+            <div class="filter-bar">
+                <div class="filter-tabs" id="filter-tabs">
+                    <button type="button" class="tab-btn active" data-cat="all">Tümü (19 Branş)</button>
+                    <button type="button" class="tab-btn" data-cat="dahili">Dahili Bilimler (7)</button>
+                    <button type="button" class="tab-btn" data-cat="cerrahi">Cerrahi Bilimler (7)</button>
+                    <button type="button" class="tab-btn" data-cat="ozel">Özel Birimler (5)</button>
+                </div>
+
+                <div class="search-wrap">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="clinic-search" class="search-input" placeholder="Poliklinik, hastalık veya işlem ara...">
+                    <button type="button" id="search-clear" class="search-clear" title="Temizle">&times;</button>
+                </div>
+            </div>
+
+            <div class="results-meta">
+                <span id="results-count">Toplam <strong>19</strong> poliklinik listeleniyor</span>
+                <span style="color: var(--teal); font-weight: 600;">Tüm bölümlerde online randevu aktiftir</span>
+            </div>
+
+            <!-- 19 Poliklinik Kartı Grid -->
+            <div class="clinics-grid" id="clinics-grid"></div>
+
+            <!-- Sonuç Bulunamadı -->
+            <div class="empty-state" id="empty-state">
+                <h3 style="color: var(--navy); font-size: 18px; margin-bottom: 6px;">Aramanızla Eşleşen Poliklinik Bulunamadı</h3>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">Farklı bir anahtar kelime deneyebilir veya tüm branşları listeleyebilirsiniz.</p>
+                <button type="button" class="btn btn-primary" onclick="resetClinicFilters()">Tüm Poliklinikleri Göster</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KORUYUCU SAĞLIK VE CHECK-UP PAKETLERİMİZ -->
+    <section id="checkup" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag section-tag-gold">03 &bull; KORUYUCU SAĞLIK HİZMETLERİ</span>
+                <h2>Koruyucu Sağlık ve Check-Up Paketlerimiz</h2>
+                <p>Hastalıkları belirti vermeden erken evrede tespit etmek amacıyla yaşınıza, cinsiyetinize ve yaşam tarzınıza göre yapılandırılmış Check-Up panellerimizle özel danışman eşliğinde tek günde tüm taramalarınızı tamamlıyoruz:</p>
+            </div>
+
+            <div class="checkup-grid">
+                <!-- Standart Check-Up -->
+                <div class="checkup-card">
+                    <div>
+                        <span class="checkup-tag">Temel Sağlık Taraması</span>
+                        <h3>Standart Check-Up Paneli</h3>
+                        <p class="checkup-sub">Temel sağlık taraması ve yıllık rutin kontrol için ideal başlangıç paketi.</p>
+                        <ul class="checkup-list">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Dahiliye ve Kardiyoloji Uzman Muayenesi</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>EKG ve Akciğer Grafisi</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Tam Kan Sayımı & Açlık Kan Şekeri</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Karaciğer, Böbrek ve Tiroid Testleri</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Kolesterol ve Trigliserid Profili</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-clinic" onclick="openAppointmentModal('Standart Check-Up Paneli')">
+                        <span>Standart Paket Seç & Randevu Al</span>
+                    </button>
+                </div>
+
+                <!-- Kapsamlı (Gold) Check-Up -->
+                <div class="checkup-card featured">
+                    <span class="popular-ribbon">En Çok Tercih Edilen</span>
+                    <div>
+                        <span class="checkup-tag">Detaylı Organ & Metabolizma</span>
+                        <h3>Kapsamlı (Gold) Check-Up</h3>
+                        <p class="checkup-sub">40 yaş altı ve üstü bireyler için detaylı organ ve metabolizma taraması.</p>
+                        <ul class="checkup-list">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B362" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Dahiliye, Kardiyoloji, Göz & KBB Muayenesi</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B362" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Ekokardiyografi (EKO) ve Efor Testi</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B362" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Tüm Batın ve Tiroid Ultrasonografisi</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B362" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Vitamin D, B12, Ferritin & Hormon Paneli</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B362" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Kanser Belirteçleri (Tümör Markerları)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-gold" style="width: 100%;" onclick="openAppointmentModal('Kapsamlı (Gold) Check-Up')">
+                        <span>Gold Paket Seç & Randevu Al</span>
+                    </button>
+                </div>
+
+                <!-- VIP Yönetici Check-Up -->
+                <div class="checkup-card">
+                    <div>
+                        <span class="checkup-tag">Özel Danışman Eşliğinde</span>
+                        <h3>VIP Yönetici Check-Up</h3>
+                        <p class="checkup-sub">Özel danışman eşliğinde tek günde tam kapsamlı ileri tarama programı.</p>
+                        <ul class="checkup-list">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>6 Farklı Uzman Hekim Muayenesi</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Kardiyak Değerlendirme + Holter</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Batın, Tiroid ve Karotis Doppler USG</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Diyetisyen Analizi & Beslenme Planı</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A87" stroke-width="2.5" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Özel VIP Dinlenme Odası & Kahvaltı</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="openAppointmentModal('VIP Yönetici Check-Up')">
+                        <span>VIP Paket Seç & Randevu Al</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. HASTA REHBERİ VE ZİYARET KURALLARI -->
+    <section id="hasta-rehberi" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">04 &bull; HASTA VE ZİYARETÇİ REHBERİ</span>
+                <h2>Hasta Rehberi ve Ziyaret Kuralları</h2>
+                <p>Hastanemize başvurmadan önce bilmeniz gereken randevu hazırlık süreçleri, ziyaret saatleri ve refakatçi olanakları:</p>
+            </div>
+
+            <div class="guide-grid">
+                <!-- Sol Sütun -->
+                <div class="guide-column">
+                    <div class="guide-col-header">
+                        <div class="guide-col-icon" style="background: var(--navy);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>
+                            </svg>
+                        </div>
+                        <h3>Muayene ve Tetkik Öncesi Bilgilendirme</h3>
+                    </div>
+
+                    <div class="guide-item">
+                        <h4>Kimlik ve Sigorta İşlemleri</h4>
+                        <p>Randevu saatinizden <strong>15 dakika önce</strong> T.C. Kimlik Kartınız ile hasta kabul bankolarımıza başvurmanız yeterlidir.</p>
+                    </div>
+
+                    <div class="guide-item">
+                        <h4>Açlık Gerektiren Tetkikler</h4>
+                        <p>Kan tahlilleri ve batın ultrasonografisi işlemleri için <strong>8–10 saatlik açlık</strong> önerilmektedir (bu süreçte su içilebilir).</p>
+                    </div>
+
+                    <div class="guide-item">
+                        <h4>Önceki Sağlık Kayıtları</h4>
+                        <p>Düzenli kullandığınız ilaçların listesini ve geçmiş epikriz/radyoloji raporlarınızı yanınızda getirmeniz değerlendirmeyi hızlandırır.</p>
+                    </div>
+                </div>
+
+                <!-- Sağ Sütun -->
+                <div class="guide-column">
+                    <div class="guide-col-header">
+                        <div class="guide-col-icon" style="background: var(--teal);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h3>Ziyaret Saatleri ve Hasta Konforu</h3>
+                    </div>
+
+                    <div class="guide-item">
+                        <h4>Servis Ziyaret Saatleri</h4>
+                        <p>Yataklı servislerimizde hasta ziyaretleri her gün <strong>10:00 – 22:00</strong> saatleri arasında yapılabilmektedir.</p>
+                    </div>
+
+                    <div class="guide-item">
+                        <h4>Yoğun Bakım Bilgilendirme</h4>
+                        <p>Yoğun bakım hastalarımızın yakınlarına her gün <strong>13:00 – 14:00</strong> saatleri arasında sorumlu hekim tarafından yüz yüze bilgi verilir.</p>
+                    </div>
+
+                    <div class="guide-item">
+                        <h4>Sosyal Alanlar ve Otopark / Vale</h4>
+                        <p>Hastane giriş katında 7/24 açık kafeterya, mescit, bebek bakım odası, ücretsiz yüksek hızlı Wi-Fi ile <strong>ücretsiz kapalı otopark ve 7/24 vale hizmeti</strong> bulunmaktadır.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. İLETİŞİM, ULAŞIM VE FOOTER -->
+    <footer id="iletisim" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="brand">
+                        <div class="brand-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="brand-text-main" style="color: var(--white);">ÖZEL YAŞAM</span>
+                            <span class="brand-text-sub" style="color: var(--gold);">HASTANESİ</span>
+                        </div>
+                    </div>
+                    <p>
+                        JCI Uluslararası Akreditasyon ve A+ Hasta Güvenliği standartlarında; 35+ uzmanlık branşı, 150 yatak kapasitesi ve ileri tanı teknolojileriyle 7/24 kesintisiz hizmetinizdeyiz.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <button type="button" class="btn btn-primary" onclick="openAppointmentModal()">Online Randevu Al</button>
+                        <a href="https://wa.me/905000000000" target="_blank" rel="noopener noreferrer" class="btn" style="background: #059669; color: #fff;">WhatsApp Hattı</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">7/24 Hızlı Randevu ve İletişim Kanalları</h3>
+                    <ul class="footer-list">
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Çağrı Merkezi (7/24 Kesintisiz)</span>
+                                <a href="tel:4440000" class="footer-val">444 0 000</a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">WhatsApp Randevu</span>
+                                <a href="https://wa.me/905000000000" target="_blank" rel="noopener noreferrer" class="footer-val">0500 000 00 00</a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Online Randevu & E-Sonuç</span>
+                                <span class="footer-val">www.ozelyasamhastanesi.com.tr</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Kurumsal E-Posta</span>
+                                <a href="mailto:bilgi@ozelyasamhastanesi.com.tr" class="footer-val">bilgi@ozelyasamhastanesi.com.tr</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Adres, Ulaşım ve Çalışma Saatleri</h3>
+                    <ul class="footer-list">
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Merkez Adres</span>
+                                <span class="footer-val">Merkez Mahallesi, Sağlık Bulvarı No: 12 (Metro İstasyonu Yanı)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Poliklinik Çalışma Saatleri</span>
+                                <span class="footer-val" style="display:block;">Hafta İçi: 08:30 – 18:00</span>
+                                <span class="footer-val" style="display:block;">Cumartesi: 09:00 – 15:00</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Acil Servis & Ambulans</span>
+                                <span class="footer-val">Haftanın 7 Günü 24 Saat Kesintisiz Hizmet</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="footer-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+                            </div>
+                            <div>
+                                <span class="footer-label">Otopark & Vale Hizmeti</span>
+                                <span class="footer-val">Ücretsiz Kapalı Otopark ve 7/24 Vale Hizmeti</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Özel Yaşam Hastanesi. Tüm hakları saklıdır.</p>
+                <p>Bu web sitesindeki içerikler bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka hekiminize başvurunuz.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. ETKİLEŞİMLİ ONLINE RANDEVU MODALI & ANINDA ONAY FİŞİ -->
+    <div class="modal-backdrop" id="appointment-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h3>Online Randevu Sistemi</h3>
+                    <p>Özel Yaşam Hastanesi Hızlı Kayıt Ekranı</p>
+                </div>
+                <button type="button" class="modal-close" id="modal-close" aria-label="Kapat">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Randevu Formu -->
+                <form id="modal-form">
+                    <div class="form-group">
+                        <label class="form-label" for="modal-dept">Poliklinik veya Check-Up Paketi *</label>
+                        <select id="modal-dept" class="form-control" required></select>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="modal-name">Adınız Soyadınız *</label>
+                            <input type="text" id="modal-name" class="form-control" placeholder="Örn: Ayşe Demir" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="modal-phone">Telefon Numaranız *</label>
+                            <input type="tel" id="modal-phone" class="form-control" placeholder="05XX XXX XX XX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="modal-date">Tercih Edilen Tarih *</label>
+                            <input type="date" id="modal-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="modal-time">Tercih Edilen Saat *</label>
+                            <select id="modal-time" class="form-control" required>
+                                <option value="09:00">09:00</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="modal-insurance">Kurum / Sigorta Türü</label>
+                        <select id="modal-insurance" class="form-control">
+                            <option value="SGK (Sosyal Güvenlik Kurumu)">SGK (Sosyal Güvenlik Kurumu)</option>
+                            <option value="Özel Sağlık Sigortası (ÖSS)">Özel Sağlık Sigortası (ÖSS)</option>
+                            <option value="Tamamlayıcı Sağlık Sigortası (TSS)">Tamamlayıcı Sağlık Sigortası (TSS)</option>
+                            <option value="Özel / Ücretli Muayene">Özel / Ücretli Muayene</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                        <span>Randevu Talebini Onayla</span>
+                    </button>
+                </form>
+
+                <!-- Anında Onay Fişi Ekranı -->
+                <div class="receipt-box" id="receipt-box">
+                    <div class="receipt-badge">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <h4 style="font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px;">Randevu Kaydınız Oluşturuldu!</h4>
+                    <p style="font-size: 13px; color: var(--text-muted);">Çağrı merkezimiz en geç 15 dakika içinde teyit için sizinle iletişime geçecektir.</p>
+
+                    <div class="receipt-details">
+                        <div class="receipt-row">
+                            <span style="color: var(--text-light);">Takip Kodu:</span>
+                            <strong id="rec-code" style="color: var(--teal);"></strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: var(--text-light);">Hasta Adı Soyadı:</span>
+                            <strong id="rec-name" style="color: var(--navy);"></strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: var(--text-light);">Bölüm / Paket:</span>
+                            <strong id="rec-dept" style="color: var(--navy);"></strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: var(--text-light);">Tarih & Saat:</span>
+                            <strong id="rec-datetime" style="color: var(--navy);"></strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: var(--text-light);">Telefon:</span>
+                            <strong id="rec-phone" style="color: var(--navy);"></strong>
+                        </div>
+                        <div class="receipt-row">
+                            <span style="color: var(--text-light);">Kurum / Sigorta:</span>
+                            <strong id="rec-ins" style="color: var(--navy);"></strong>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeAppointmentModal()">
+                        <span>Tamam, Kapat</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VANILLA JAVASCRIPT (100% HARİCİ BAĞIMLILIKSIZ) -->
+    <script>
+        // 19 Poliklinik Veri Seti (Tam Kapsamlı Kurumsal Katalog)
+        const CLINICS = [
+            // Dahili Bilimler (7)
+            {
+                name: "İç Hastalıkları (Dahiliye)",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Diyabet (şeker hastalığı), hipertansiyon, tiroid ve hormonal bozukluklar, kansızlık (anemi), vitamin-mineral eksiklikleri, böbrek ve karaciğer hastalıkları ile metabolik sendrom tanı ve takibi.",
+                tech: "İnsülin Direnci Analizi, HOMA-IR, Kapsamlı Metabolik Tarama"
+            },
+            {
+                name: "Kardiyoloji",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Koroner arter hastalığı, kalp yetmezliği, ritim bozuklukları (aritmi), kalp kapak hastalıkları, doğumsal kalp anomalileri ve dirençli yüksek tansiyon tanı ve tedavisi.",
+                tech: "Ekokardiyografi (EKO), Efor Testi, 72 Saat Ritm & Tansiyon Holter, Anjiyografi"
+            },
+            {
+                name: "Nöroloji",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Migren ve kronik baş ağrıları, epilepsi (sara), inme (felç) sonrası rehabilitasyon takibi, Parkinson, Alzheimer, multipl skleroz (MS) ve uyku bozuklukları.",
+                tech: "Dijital EEG, EMG (Sinir İletim Testi), Uyku Laboratuvarı (Polisomnografi)"
+            },
+            {
+                name: "Göğüs Hastalıkları",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Astım, KOAH, zatürre (pnömoni), kronik bronşit, akciğer nodülleri, uyku apnesi, sigara bırakma danışmanlığı ve alerjik solunum yolu hastalıkları.",
+                tech: "Solunum Fonksiyon Testi (SFT), Alerji Prick Testi, Bronkoskopi"
+            },
+            {
+                name: "Gastroenteroloji",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Reflü, gastrit, mide ülseri, safra yolu ve karaciğer hastalıkları, çölyak, ülseratif kolit, huzursuz bağırsak sendromu ve poliplerin erken teşhisi.",
+                tech: "Ağrısız (Sedasyonlu) Gastroskopi & Kolonoskopi, ERCP"
+            },
+            {
+                name: "Dermatoloji (Cildiye)",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Akne (sivilce), egzama, sedef (psöriazis), mantar hastalıkları, saç dökülmesi, alerjik deri döküntüleri ve ben takibi ile medikal estetik uygulamaları.",
+                tech: "Dijital Dermatoskopi, Kriyoterapi, PRP, Mezoterapi, Lazer Tedavileri"
+            },
+            {
+                name: "Endokrinoloji & Metabolizma",
+                cat: "dahili",
+                catLabel: "Dahili Bilimler",
+                scope: "Hipotiroidi ve hipertiroidi, tiroid nodülleri, obezite, osteoporoz (kemik erimesi), polikistik over sendromu (PCOS) ve hipofiz-böbreküstü bezi hastalıkları.",
+                tech: "Tiroid İnce İğne Aspirasyon Biyopsisi (İİAB), Kemik Dansitometri (DEXA)"
+            },
+
+            // Cerrahi Bilimler (7)
+            {
+                name: "Genel Cerrahi",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Safra kesesi taşları, kasık ve göbek fıtıkları, tiroid (guatr) ve paratiroid cerrahisi, meme hastalıkları, mide-bağırsak tümörleri ile hemoroid ve kıl dönmesi tedavisi.",
+                tech: "Laparoskopik (Kapalı) Cerrahi, Lazerle Hemoroid ve Pilonidal Sinüs Tedavisi"
+            },
+            {
+                name: "Ortopedi ve Travmatoloji",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Menisküs ve ön çapraz bağ yırtıkları, spor yaralanmaları, kırık-çıkık tedavileri, eklem kireçlenmeleri, omurga eğrilikleri (skolyoz) ve çocuk ortopedisi.",
+                tech: "Artroskopik Eklem Cerrahisi, Diz & Kalça Protezi, PRP & Kök Hücre Uygulamaları"
+            },
+            {
+                name: "Kadın Hastalıkları ve Doğum",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Gebelik takibi, riskli gebelik yönetimi, normal ve ağrısız (epidural) doğum, sezaryen, miyom ve yumurtalık kisti operasyonları ile infertilite (kısırlık) tedavisi.",
+                tech: "4 Boyutlu Renkli Ultrasonografi, Histeroskopi, Laparoskopik Jinekoloji"
+            },
+            {
+                name: "Göz Hastalıkları",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Katarakt, miyop-hipermetrop-astigmat kırma kusurları, göz tansiyonu (glokom), sarı nokta hastalığı, diyabetik retinopati ve çocuk göz muayenesi.",
+                tech: "Excimer Lazer (Göz Çizdirme), Akıllı Mercek (Trifokal), OCT Göz Tomografisi"
+            },
+            {
+                name: "Kulak Burun Boğaz (KBB)",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Kronik sinüzit, geniz eti ve bademcik operasyonları, işitme kayıpları, kulak çınlaması, baş dönmesi (vertigo), horlama ve uyku apnesi cerrahisi.",
+                tech: "Endoskopik Sinüs Cerrahisi, Rinoplasti (Burun Estetiği), Odyometri"
+            },
+            {
+                name: "Üroloji",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Böbrek ve idrar yolu taşları, iyi huylu prostat büyümesi, idrar kaçırma, ürolojik kanser taramaları, varikosel ve erkek üreme sağlığı tedavileri.",
+                tech: "ESWL (Taş Kırma), HoLEP / Lazerle Prostat Cerrahisi, Üroflowmetri"
+            },
+            {
+                name: "Beyin ve Sinir Cerrahisi",
+                cat: "cerrahi",
+                catLabel: "Cerrahi Bilimler",
+                scope: "Bel ve boyun fıtıkları, omurilik kanal daralması (spinal stenoz), el bileği sinir sıkışmaları (karpal tünel) ve beyin-omurilik tümörlerinin mikrocerrahisi.",
+                tech: "Mikrodiskektomi (Mikrocerrahi Yöntemle Ağrısız Fıtık Ameliyatı)"
+            },
+
+            // Özel Birimler (5)
+            {
+                name: "Çocuk Sağlığı ve Hastalıkları",
+                cat: "ozel",
+                catLabel: "Özel Birimler",
+                scope: "Yenidoğan muayenesi, sağlıklı büyüme-gelişme takibi, özel aşı takvimi, çocukluk çağı enfeksiyonları, beslenme danışmanlığı ve çocuk alerji-astım yönetimi.",
+                tech: "Bebek Dostu Hastane Konsepti, Gelişim Tarama Testleri, Çocuk Alerji Testi"
+            },
+            {
+                name: "Fizik Tedavi ve Rehabilitasyon",
+                cat: "ozel",
+                catLabel: "Özel Birimler",
+                scope: "Bel-boyun fıtığı ve ağrıları, fibromiyalji, felç (inme) sonrası nörolojik rehabilitasyon ve ortopedik ameliyat sonrası kas-eklem güçlendirme programları.",
+                tech: "ESWT (Şok Dalga), Elektroterapi, Kuru İğneleme, Manuel Terapi"
+            },
+            {
+                name: "Beslenme ve Diyetetik",
+                cat: "ozel",
+                catLabel: "Özel Birimler",
+                scope: "Kişiye özel sağlıklı kilo verme ve alma, gebelik-emzirme dönemi beslenmesi, diyabet ve kalp hastalarında tıbbi beslenme ile sporcu beslenmesi.",
+                tech: "Profesyonel Vücut Analizi (Bölgesel Yağ, Kas ve Ödem Ölçümü)"
+            },
+            {
+                name: "Psikoloji ve Psikiyatri",
+                cat: "ozel",
+                catLabel: "Özel Birimler",
+                scope: "Anksiyete bozuklukları, depresyon, panik atak, sınav kaygısı, çocuk-ergen davranış terapisi, dikkat eksikliği ve aile-çift danışmanlığı.",
+                tech: "Bilişsel Davranışçı Terapi (BDT), Dikkat ve Zeka Testleri (WISC-R, MOXO)"
+            },
+            {
+                name: "Ağız ve Diş Sağlığı",
+                cat: "ozel",
+                catLabel: "Özel Birimler",
+                scope: "Eksik diş tedavileri, çapraşık diş düzeltme, kanal tedavisi, diş eti hastalıkları, estetik gülüş tasarımı ve çocuk diş hekimliği (pedodonti).",
+                tech: "3D Dental Tomografi, İleri İmplantoloji, Şeffaf Plak (Telsiz Ortodonti)"
+            }
+        ];
+
+        const CHECKUP_PACKAGES = [
+            "Standart Check-Up Paneli",
+            "Kapsamlı (Gold) Check-Up",
+            "VIP Yönetici Check-Up"
+        ];
+
+        // DOM Elemanları
+        const clinicsGrid = document.getElementById("clinics-grid");
+        const emptyState = document.getElementById("empty-state");
+        const resultsCount = document.getElementById("results-count");
+        const searchInput = document.getElementById("clinic-search");
+        const searchClear = document.getElementById("search-clear");
+        const tabButtons = document.querySelectorAll(".tab-btn");
+
+        let activeCategory = "all";
+        let searchQuery = "";
+
+        // Türkçe duyarlı küçük harf dönüşümü
+        function trLower(str) {
+            return str.toLocaleLowerCase("tr-TR").trim();
+        }
+
+        // Poliklinik ve Check-Up Seçim Kutularını Doldur
+        function populateDepartmentSelects() {
+            const selects = [document.getElementById("hero-dept"), document.getElementById("modal-dept")];
+            const groups = {
+                dahili: "Dahili Bilimler",
+                cerrahi: "Cerrahi Bilimler",
+                ozel: "Özel Birimler"
+            };
+
+            selects.forEach(sel => {
+                if (!sel) return;
+                let html = '<option value="">Bölüm veya Check-Up Paketi Seçiniz...</option>';
+
+                Object.keys(groups).forEach(catKey => {
+                    html += `<optgroup label="${groups[catKey]}">`;
+                    CLINICS.filter(c => c.cat === catKey).forEach(c => {
+                        html += `<option value="${c.name}">${c.name}</option>`;
+                    });
+                    html += `</optgroup>`;
+                });
+
+                html += `<optgroup label="Check-Up Paketleri">`;
+                CHECKUP_PACKAGES.forEach(pkg => {
+                    html += `<option value="${pkg}">${pkg}</option>`;
+                });
+                html += `</optgroup>`;
+
+                sel.innerHTML = html;
+            });
+        }
+
+        // Poliklinik Kartlarını Çiz
+        function renderClinics() {
+            const q = trLower(searchQuery);
+            const filtered = CLINICS.filter(item => {
+                const matchCat = activeCategory === "all" || item.cat === activeCategory;
+                const matchText = !q ||
+                    trLower(item.name).includes(q) ||
+                    trLower(item.scope).includes(q) ||
+                    trLower(item.tech).includes(q);
+                return matchCat && matchText;
+            });
+
+            resultsCount.innerHTML = `Toplam <strong>${filtered.length}</strong> poliklinik listeleniyor`;
+
+            if (filtered.length === 0) {
+                clinicsGrid.innerHTML = "";
+                emptyState.style.display = "block";
+                return;
+            }
+
+            emptyState.style.display = "none";
+
+            clinicsGrid.innerHTML = filtered.map(c => {
+                const badgeClass = c.cat === "dahili" ? "cat-dahili" : (c.cat === "cerrahi" ? "cat-cerrahi" : "cat-ozel");
+                const escapedName = c.name.replace(/'/g, "\\'");
+
+                return `
+                    <article class="clinic-card">
+                        <div>
+                            <div class="clinic-card-top">
+                                <span class="cat-badge ${badgeClass}">${c.catLabel}</span>
+                                <div class="clinic-icon-box">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3>${c.name}</h3>
+                            <p class="clinic-scope">${c.scope}</p>
+                        </div>
+                        <div class="clinic-footer">
+                            <div class="tech-box">
+                                <span class="tech-label">Öne Çıkan İşlem & Teknoloji</span>
+                                <p class="tech-text">${c.tech}</p>
+                            </div>
+                            <button type="button" class="btn btn-clinic" onclick="openAppointmentModal('${escapedName}')">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                                    <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                <span>Bu Bölümden Randevu Al</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Kategori Sekmesi Tıklama
+        tabButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                tabButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCategory = btn.getAttribute("data-cat");
+                renderClinics();
+            });
+        });
+
+        // Canlı Arama Olayları
+        searchInput.addEventListener("input", e => {
+            searchQuery = e.target.value;
+            searchClear.style.display = searchQuery.length > 0 ? "block" : "none";
+            renderClinics();
+        });
+
+        searchClear.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            searchClear.style.display = "none";
+            renderClinics();
+        });
+
+        function resetClinicFilters() {
+            searchInput.value = "";
+            searchQuery = "";
+            searchClear.style.display = "none";
+            tabButtons[0].click();
+        }
+
+        // Mobil Menü Aç/Kapat
+        const mobileToggle = document.getElementById("mobile-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileToggle.addEventListener("click", () => {
+            mobileMenu.classList.toggle("open");
+        });
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.remove("open"));
+        });
+
+        // Tarih Alanlarını Bugüne Ayarla
+        const todayISO = new Date().toISOString().split("T")[0];
+        const heroDate = document.getElementById("hero-date");
+        const modalDate = document.getElementById("modal-date");
+        heroDate.min = todayISO;
+        heroDate.value = todayISO;
+        modalDate.min = todayISO;
+        modalDate.value = todayISO;
+
+        // Randevu Modalı Kontrolü
+        const modal = document.getElementById("appointment-modal");
+        const modalForm = document.getElementById("modal-form");
+        const receiptBox = document.getElementById("receipt-box");
+        const modalDept = document.getElementById("modal-dept");
+
+        function openAppointmentModal(preselectedDept = "") {
+            modalForm.style.display = "block";
+            receiptBox.style.display = "none";
+            if (preselectedDept) {
+                modalDept.value = preselectedDept;
+            }
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeAppointmentModal() {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("modal-close").addEventListener("click", closeAppointmentModal);
+        modal.addEventListener("click", e => {
+            if (e.target === modal) closeAppointmentModal();
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && modal.classList.contains("active")) closeAppointmentModal();
+        });
+
+        // Onay Fişini Göster
+        function showReceipt({ name, dept, date, time, phone, insurance }) {
+            const parts = date.split("-");
+            const formattedDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : date;
+            const randomCode = "OYH-" + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById("rec-code").textContent = randomCode;
+            document.getElementById("rec-name").textContent = name;
+            document.getElementById("rec-dept").textContent = dept;
+            document.getElementById("rec-datetime").textContent = `${formattedDate} - ${time}`;
+            document.getElementById("rec-phone").textContent = phone;
+            document.getElementById("rec-ins").textContent = insurance;
+
+            modalForm.style.display = "none";
+            receiptBox.style.display = "block";
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        // Modal Form Gönderimi
+        modalForm.addEventListener("submit", e => {
+            e.preventDefault();
+            showReceipt({
+                name: document.getElementById("modal-name").value.trim(),
+                dept: modalDept.value,
+                date: modalDate.value,
+                time: document.getElementById("modal-time").value,
+                phone: document.getElementById("modal-phone").value.trim(),
+                insurance: document.getElementById("modal-insurance").value
+            });
+            modalForm.reset();
+            modalDate.value = todayISO;
+        });
+
+        // Hero Hızlı Randevu Formu Gönderimi
+        document.getElementById("hero-quick-form").addEventListener("submit", e => {
+            e.preventDefault();
+            showReceipt({
+                name: document.getElementById("hero-name").value.trim(),
+                dept: document.getElementById("hero-dept").value,
+                date: heroDate.value,
+                time: "10:00 (Öncelikli)",
+                phone: document.getElementById("hero-phone").value.trim(),
+                insurance: "SGK / Özel Sigorta (Bankoda Belirlenecek)"
+            });
+            e.target.reset();
+            heroDate.value = todayISO;
+        });
+
+        // Sayfa Yüklemesi
+        document.addEventListener("DOMContentLoaded", () => {
+            populateDepartmentSelects();
+            renderClinics();
+        });
+    </script>
+</body>
+</html>
